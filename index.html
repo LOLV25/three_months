@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="color-scheme" content="dark">
+<title>Love.css — Feliz 3 Meses 🌹</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,600&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --color-bg-core: #1a0509;
+    --color-bg-mid: #060107;
+    --color-bg-edge: #030103;
+    --color-surface: rgba(20, 8, 14, 0.85);
+    --color-border: rgba(255, 255, 255, 0.08);
+    --color-text-primary: #f5eef0;
+    --color-text-muted: #b8a3ab;
+    --color-accent-start: #ff2d55;
+    --color-accent-end: #ff6b8b;
+    --color-accent-glow: rgba(255, 45, 85, 0.55);
+    --color-stem: #2f7a4d;
+    --color-stem-dark: #1a4b2c;
+    --color-leaf: #3c9a5f;
+    --color-petal-light: #ff8095;
+    --color-petal-mid: #e0264a;
+    --color-petal-dark: #6e0e23;
+    --font-display: 'Poppins', system-ui, sans-serif;
+    --font-romantic: 'Playfair Display', serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 40%, var(--color-bg-core) 0%, var(--color-bg-mid) 55%, var(--color-bg-edge) 100%);
+    font-family: var(--font-display);
+    color: var(--color-text-primary);
+    overflow: hidden;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+  }
+
+  .scene {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    padding: 1rem;
+  }
+
+  .loader-card,
+  .rose-scene {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  /* ---------- Tarjeta de carga ---------- */
+  .loader-card {
+    width: min(320px, 90vw);
+    max-width: 380px;
+    padding: clamp(1.5rem, 5vw, 2.2rem) clamp(1.2rem, 4vw, 1.9rem);
+    border-radius: 26px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55);
+    text-align: center;
+    backdrop-filter: blur(6px);
+    transition: opacity 400ms ease, transform 400ms ease;
+  }
+
+  .loader-card.is-hidden {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.92);
+    pointer-events: none;
+  }
+
+  .loader-icon {
+    font-size: clamp(1.8rem, 5vw, 2.4rem);
+    margin-bottom: 0.35rem;
+    filter: drop-shadow(0 0 12px var(--color-accent-glow));
+  }
+
+  .loader-title {
+    font-size: clamp(1.2rem, 4vw, 1.55rem);
+    font-weight: 700;
+    margin: 0 0 1.1rem;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    margin: 0 0 0.7rem;
+  }
+
+  .progress-fill {
+    width: 0%;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--color-accent-start), var(--color-accent-end));
+    transition: width 450ms ease;
+  }
+
+  .loader-status {
+    font-size: clamp(0.7rem, 2.5vw, 0.78rem);
+    letter-spacing: 0.03em;
+    color: var(--color-text-muted);
+    margin: 0 0 1.3rem;
+  }
+
+  .bloom-button {
+    width: 100%;
+    padding: clamp(0.8rem, 3vw, 0.95rem) clamp(1rem, 4vw, 1.5rem);
+    border: none;
+    border-radius: 14px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(0.85rem, 3vw, 0.95rem);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.06);
+    cursor: not-allowed;
+    transition: background 400ms ease, color 400ms ease, box-shadow 400ms ease, transform 150ms ease;
+  }
+
+  .bloom-button:not(:disabled) {
+    color: #fff;
+    cursor: pointer;
+    background: linear-gradient(135deg, var(--color-accent-start), var(--color-accent-end));
+    box-shadow: 0 12px 30px var(--color-accent-glow);
+  }
+
+  .bloom-button:not(:disabled):hover {
+    transform: translateY(-2px);
+  }
+
+  .bloom-button:not(:disabled):active {
+    transform: translateY(0);
+  }
+
+  .bloom-button:focus-visible {
+    outline: 2px solid var(--color-accent-end);
+    outline-offset: 3px;
+  }
+
+  /* ---------- Escena de la rosa ---------- */
+  .rose-scene {
+    width: min(400px, 95vw);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 1;
+    transition: opacity 300ms ease;
+  }
+
+  .rose-scene.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .rose-glow {
+    position: absolute;
+    top: 25%;
+    left: 50%;
+    width: min(400px, 85vw);
+    height: min(400px, 85vw);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 45, 85, 0.3), rgba(255, 107, 139, 0.15) 40%, transparent 70%);
+    transform: translate(-50%, -50%);
+    filter: blur(20px);
+    opacity: 0;
+    transition: opacity 1200ms ease;
+    pointer-events: none;
+  }
+
+  .rose-scene.is-bloomed .rose-glow {
+    opacity: 1;
+  }
+
+  .rose-particles {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .particle {
+    position: absolute;
+    bottom: 46%;
+    width: clamp(4px, 1.5vw, 6px);
+    height: clamp(4px, 1.5vw, 6px);
+    border-radius: 50% 50% 50% 0;
+    background: var(--color-petal-mid);
+    opacity: 0.85;
+    animation: particleFloat 3200ms ease-out forwards;
+  }
+
+  @keyframes particleFloat {
+    0% {
+      transform: translate(0, 0) rotate(0deg);
+      opacity: 0.9;
+    }
+    100% {
+      transform: translate(var(--drift), -180px) rotate(180deg);
+      opacity: 0;
+    }
+  }
+
+  /* Corazones flotantes - Responsive */
+  .floating-hearts {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  .floating-heart {
+    position: absolute;
+    font-size: var(--heart-size);
+    opacity: 0;
+    animation: heartFloat var(--float-duration) var(--float-delay) linear infinite;
+    filter: drop-shadow(0 0 10px rgba(255, 45, 85, 0.5));
+    will-change: transform, opacity;
+  }
+
+  @keyframes heartFloat {
+    0% {
+      opacity: 0;
+      transform: translateY(0) translateX(0) scale(0.3) rotate(0deg);
+    }
+    5% {
+      opacity: 0.7;
+    }
+    15% {
+      opacity: 0.9;
+    }
+    40% {
+      opacity: 0.7;
+      transform: translateY(calc(-0.5 * var(--float-height))) translateX(calc(0.3 * var(--float-drift))) scale(0.9) rotate(calc(0.2 * var(--float-rotate)));
+    }
+    70% {
+      opacity: 0.4;
+      transform: translateY(calc(-1 * var(--float-height))) translateX(calc(0.7 * var(--float-drift))) scale(1) rotate(calc(0.5 * var(--float-rotate)));
+    }
+    90% {
+      opacity: 0.15;
+      transform: translateY(calc(-1.4 * var(--float-height))) translateX(calc(1 * var(--float-drift))) scale(0.6) rotate(calc(0.8 * var(--float-rotate)));
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(calc(-1.8 * var(--float-height))) translateX(calc(1.3 * var(--float-drift))) scale(0.2) rotate(calc(1 * var(--float-rotate)));
+    }
+  }
+
+  .flower {
+    position: relative;
+    z-index: 2;
+    margin-top: clamp(0.5rem, 2vh, 1rem);
+  }
+
+  .stem {
+    position: relative;
+    width: clamp(4px, 1.5vw, 6px);
+    height: clamp(100px, 25vh, 180px);
+    margin: 0 auto;
+    border-radius: 3px;
+    background: linear-gradient(to bottom, #3a8f5a, #2f7a4d 30%, #1a4b2c 80%);
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.3), -1px 0 4px rgba(255, 255, 255, 0.05);
+    transform: scaleY(0);
+    transform-origin: bottom center;
+    transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .rose-scene.is-blooming .stem {
+    transform: scaleY(1);
+  }
+
+  .leaf {
+    position: absolute;
+    width: clamp(35px, 12vw, 50px);
+    height: clamp(20px, 7vw, 28px);
+    border-radius: 0 100% 0 100%;
+    background: linear-gradient(135deg, #4db86a, var(--color-stem) 60%, var(--color-stem-dark));
+    box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3), inset 0 0 12px rgba(255, 255, 255, 0.08);
+    opacity: 0;
+    transform: scale(0.3);
+    transition: opacity 500ms ease, transform 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition-delay: 700ms;
+  }
+
+  .leaf--left {
+    left: clamp(-30px, -8vw, -44px);
+    top: 55%;
+    transform-origin: right center;
+  }
+
+  .leaf--right {
+    right: clamp(-30px, -8vw, -44px);
+    top: 38%;
+    transform: scaleX(-1) scale(0.3);
+    transform-origin: left center;
+  }
+
+  .rose-scene.is-blooming .leaf {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .rose-scene.is-blooming .leaf--right {
+    transform: scaleX(-1) scale(1);
+  }
+
+  .petals {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .petal {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--size);
+    height: var(--size);
+    border-radius: 0% 70% 50% 70%;
+    background: radial-gradient(circle at 25% 22%, #ffb3c1, var(--color-petal-light) 25%, var(--color-petal-mid) 60%, #8b0a2a 100%);
+    box-shadow: 
+      2px 2px 8px rgba(0, 0, 0, 0.4),
+      -2px -2px 10px rgba(255, 180, 190, 0.2),
+      inset 0 -4px 12px rgba(0, 0, 0, 0.5),
+      inset 0 4px 8px rgba(255, 255, 255, 0.15);
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-4px) scale(0.15);
+    animation: petalBloom var(--duration) var(--delay) cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+
+  @keyframes petalBloom {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-4px) scale(0.15);
+    }
+    55% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 1;
+      transform: translate(-50%, -50%) rotate(var(--angle)) translateY(calc(-1 * var(--radius))) scale(1);
+    }
+  }
+
+  .love-message {
+    font-family: var(--font-romantic);
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(1rem, 3.5vw, 1.8rem);
+    text-align: center;
+    line-height: 1.4;
+    max-width: 22ch;
+    margin: clamp(1.5rem, 4vh, 2.8rem) 0 0;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 900ms ease, transform 900ms ease;
+    text-shadow: 0 0 20px rgba(255, 45, 85, 0.4);
+    padding: 0 1rem;
+  }
+
+  .love-icon {
+    display: block;
+    text-align: center;
+    font-size: clamp(1.2rem, 4vw, 1.6rem);
+    margin-top: 0.75rem;
+    opacity: 0;
+    transform: translateY(10px) scale(0.8);
+    transition: opacity 700ms ease, transform 700ms ease;
+  }
+
+  .rose-scene.show-message .love-message,
+  .rose-scene.show-message .love-icon {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  /* Media queries para diferentes tamaños de pantalla */
+  @media (max-width: 480px) {
+    .loader-card {
+      width: 92vw;
+      padding: 1.8rem 1.5rem;
+      border-radius: 22px;
+    }
+    
+    .bloom-button {
+      padding: 0.9rem;
+      font-size: 0.9rem;
+    }
+    
+    .rose-scene {
+      width: 98vw;
+    }
+    
+    .flower {
+      transform: scale(0.85);
+    }
+    
+    .love-message {
+      font-size: 1.1rem;
+      margin-top: 1.2rem;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .loader-card {
+      width: 95vw;
+      padding: 1.5rem 1.2rem;
+    }
+    
+    .flower {
+      transform: scale(0.75);
+    }
+    
+    .love-message {
+      font-size: 1rem;
+      margin-top: 1rem;
+    }
+    
+    .stem {
+      height: clamp(80px, 20vh, 120px);
+    }
+  }
+
+  @media (min-width: 768px) {
+    .flower {
+      transform: scale(1);
+    }
+    
+    .rose-scene {
+      width: min(460px, 80vw);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .rose-scene {
+      width: min(500px, 60vw);
+    }
+    
+    .flower {
+      transform: scale(1.1);
+    }
+  }
+
+  @media (max-height: 700px) {
+    .stem {
+      height: clamp(70px, 18vh, 100px);
+    }
+    
+    .love-message {
+      margin-top: clamp(1rem, 2vh, 1.5rem);
+      font-size: clamp(0.9rem, 3vw, 1.2rem);
+    }
+    
+    .flower {
+      transform: scale(0.7);
+    }
+  }
+
+  @media (max-height: 500px) {
+    .stem {
+      height: clamp(50px, 15vh, 70px);
+    }
+    
+    .flower {
+      transform: scale(0.6);
+    }
+    
+    .love-message {
+      margin-top: 0.8rem;
+      font-size: 0.9rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* Soporte para notch y safe areas */
+  @supports (padding: max(0px)) {
+    .scene {
+      padding-left: max(1rem, env(safe-area-inset-left));
+      padding-right: max(1rem, env(safe-area-inset-right));
+      padding-top: max(1rem, env(safe-area-inset-top));
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+  }
+</style>
+</head>
+<body>
+  <main class="scene">
+    <section class="loader-card" id="loaderCard">
+      <div class="loader-icon" aria-hidden="true">🌹</div>
+      <h1 class="loader-title">Love Forever 💌💞🥰</h1>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <p class="loader-status" id="loaderStatus">Ready to compile...</p>
+      <button class="bloom-button" id="bloomButton" type="button" disabled>Tap to bloom</button>
+    </section>
+
+    <section class="rose-scene is-hidden" id="roseScene" aria-hidden="true">
+      <div class="rose-glow"></div>
+      <div class="rose-particles" id="roseParticles"></div>
+      <div class="floating-hearts" id="floatingHearts"></div>
+      <div class="flower">
+        <div class="petals" id="petals"></div>
+        <div class="stem">
+          <span class="leaf leaf--left"></span>
+          <span class="leaf leaf--right"></span>
+        </div>
+      </div>
+      <p class="love-message">Feliz 3 meses, mi amor.<br>Te amo mucho.</p>
+      <span class="love-icon" aria-hidden="true">🌹</span>
+    </section>
+  </main>
+
+  <audio id="bloomAudio" src="Daylight.mp3" preload="auto"></audio>
+
+<script>
+  const LOADING_STEPS = [
+    { progress: 8, message: 'Ready to compile...' },
+    { progress: 24, message: 'Loading Love.css...' },
+    { progress: 46, message: 'Growing digital petals...' },
+    { progress: 68, message: 'Adding velvet textures...' },
+    { progress: 88, message: 'Optimizing 3D rendering...' },
+    { progress: 100, message: 'Ready to bloom!' },
+  ];
+  const STEP_INTERVAL_MS = 550;
+
+  // Detectar si es móvil para ajustar tamaños
+  const isMobile = window.innerWidth < 768;
+  const scaleFactor = isMobile ? (window.innerWidth < 360 ? 0.7 : 0.85) : 1;
+
+  // Capas de pétalos mejoradas para una rosa 3D más realista
+  const PETAL_LAYERS = [
+    { count: 5, radius: 12 * scaleFactor, size: 28 * scaleFactor, baseDelay: 0 },
+    { count: 7, radius: 24 * scaleFactor, size: 40 * scaleFactor, baseDelay: 200 },
+    { count: 9, radius: 38 * scaleFactor, size: 52 * scaleFactor, baseDelay: 420 },
+    { count: 10, radius: 52 * scaleFactor, size: 64 * scaleFactor, baseDelay: 640 },
+    { count: 11, radius: 66 * scaleFactor, size: 76 * scaleFactor, baseDelay: 860 },
+  ];
+  const PETAL_STAGGER_MS = 40;
+  const PETAL_DURATION_MS = 700;
+
+  const PARTICLE_INTERVAL_MS = 260;
+  const PARTICLE_LIFESPAN_MS = 3200;
+  const MESSAGE_DELAY_AFTER_BLOOM_MS = 600;
+
+  // Configuración de corazones flotantes adaptada para móvil
+  const HEART_CONFIGS = [
+    // Corazones lado izquierdo
+    { side: 'left', size: isMobile ? '1.2rem' : '1.4rem', delay: 0, duration: isMobile ? 16 : 18, height: isMobile ? 150 : 200, drift: isMobile ? -25 : -35, rotate: -12 },
+    { side: 'left', size: isMobile ? '1.4rem' : '1.7rem', delay: 2, duration: isMobile ? 18 : 20, height: isMobile ? 180 : 240, drift: isMobile ? -35 : -50, rotate: -18 },
+    { side: 'left', size: isMobile ? '1.0rem' : '1.2rem', delay: 5, duration: isMobile ? 14 : 16, height: isMobile ? 130 : 180, drift: isMobile ? -18 : -25, rotate: -10 },
+    { side: 'left', size: isMobile ? '1.5rem' : '1.9rem', delay: 8, duration: isMobile ? 20 : 22, height: isMobile ? 200 : 260, drift: isMobile ? -45 : -60, rotate: -22 },
+    { side: 'left', size: isMobile ? '1.3rem' : '1.5rem', delay: 11, duration: isMobile ? 17 : 19, height: isMobile ? 170 : 220, drift: isMobile ? -30 : -42, rotate: -15 },
+    { side: 'left', size: isMobile ? '1.4rem' : '1.6rem', delay: 14, duration: isMobile ? 19 : 21, height: isMobile ? 190 : 250, drift: isMobile ? -40 : -55, rotate: -20 },
+    // Corazones lado derecho
+    { side: 'right', size: isMobile ? '1.3rem' : '1.5rem', delay: 1, duration: isMobile ? 16.5 : 18.5, height: isMobile ? 160 : 210, drift: isMobile ? 28 : 38, rotate: 14 },
+    { side: 'right', size: isMobile ? '1.5rem' : '1.8rem', delay: 3, duration: isMobile ? 18.5 : 20.5, height: isMobile ? 185 : 245, drift: isMobile ? 40 : 55, rotate: 20 },
+    { side: 'right', size: isMobile ? '1.1rem' : '1.3rem', delay: 6, duration: isMobile ? 14.5 : 16.5, height: isMobile ? 135 : 185, drift: isMobile ? 20 : 28, rotate: 11 },
+    { side: 'right', size: isMobile ? '1.6rem' : '2.0rem', delay: 9, duration: isMobile ? 20.5 : 22.5, height: isMobile ? 205 : 265, drift: isMobile ? 48 : 62, rotate: 24 },
+    { side: 'right', size: isMobile ? '1.4rem' : '1.6rem', delay: 12, duration: isMobile ? 17.5 : 19.5, height: isMobile ? 175 : 230, drift: isMobile ? 35 : 45, rotate: 17 },
+    { side: 'right', size: isMobile ? '1.5rem' : '1.7rem', delay: 15, duration: isMobile ? 19.5 : 21.5, height: isMobile ? 195 : 255, drift: isMobile ? 45 : 58, rotate: 22 },
+  ];
+
+  const HEART_EMOJIS = ['❤️', '💕', '💗', '💖', '💝', '♥️', '🩷', '💓'];
+
+  function runLoadingSequence(onComplete) {
+    const progressFill = document.getElementById('progressFill');
+    const statusLabel = document.getElementById('loaderStatus');
+    let stepIndex = 0;
+
+    function playNextStep() {
+      const step = LOADING_STEPS[stepIndex];
+      progressFill.style.width = `${step.progress}%`;
+      statusLabel.textContent = step.message;
+      stepIndex += 1;
+
+      if (stepIndex < LOADING_STEPS.length) {
+        setTimeout(playNextStep, STEP_INTERVAL_MS);
+      } else {
+        onComplete();
+      }
+    }
+
+    playNextStep();
+  }
+
+  function enableBloomButton() {
+    document.getElementById('bloomButton').disabled = false;
+  }
+
+  function hideLoaderCard() {
+    document.getElementById('loaderCard').classList.add('is-hidden');
+  }
+
+  function playBloomAudio() {
+    const audio = document.getElementById('bloomAudio');
+    audio.currentTime = 0;
+    audio.play().catch(() => {});
+  }
+
+  function buildPetalLayer(layer, layerIndex, container) {
+    const angleStep = 360 / layer.count;
+    const layerJitter = layerIndex * 8;
+
+    for (let i = 0; i < layer.count; i += 1) {
+      const petal = document.createElement('div');
+      petal.className = 'petal';
+      petal.style.setProperty('--angle', `${angleStep * i + layerJitter}deg`);
+      petal.style.setProperty('--radius', `${layer.radius}px`);
+      petal.style.setProperty('--size', `${layer.size}px`);
+      petal.style.setProperty('--delay', `${layer.baseDelay + i * PETAL_STAGGER_MS}ms`);
+      petal.style.setProperty('--duration', `${PETAL_DURATION_MS}ms`);
+      container.appendChild(petal);
+    }
+  }
+
+  function buildRosePetals() {
+    const container = document.getElementById('petals');
+    PETAL_LAYERS.forEach((layer, index) => buildPetalLayer(layer, index, container));
+  }
+
+  function getBloomFinishDelayMs() {
+    return PETAL_LAYERS.reduce((latest, layer) => {
+      const layerFinish = layer.baseDelay + layer.count * PETAL_STAGGER_MS + PETAL_DURATION_MS;
+      return Math.max(latest, layerFinish);
+    }, 0);
+  }
+
+  function spawnParticle(container) {
+    const particle = document.createElement('div');
+    const horizontalStart = Math.random() * (isMobile ? 150 : 200) - (isMobile ? 75 : 100);
+    const horizontalDrift = Math.random() * (isMobile ? 80 : 120) - (isMobile ? 40 : 60);
+
+    particle.className = 'particle';
+    particle.style.left = `calc(50% + ${horizontalStart}px)`;
+    particle.style.setProperty('--drift', `${horizontalDrift}px`);
+
+    container.appendChild(particle);
+    setTimeout(() => particle.remove(), PARTICLE_LIFESPAN_MS);
+  }
+
+  function startParticleField() {
+    const container = document.getElementById('roseParticles');
+    setInterval(() => spawnParticle(container), PARTICLE_INTERVAL_MS);
+  }
+
+  function createFloatingHeart(config, container) {
+    const heart = document.createElement('span');
+    heart.className = 'floating-heart';
+    heart.textContent = HEART_EMOJIS[Math.floor(Math.random() * HEART_EMOJIS.length)];
+    
+    // Posición horizontal según el lado
+    if (config.side === 'left') {
+      heart.style.left = `${isMobile ? 5 + Math.random() * 15 : 10 + Math.random() * 25}%`;
+    } else {
+      heart.style.right = `${isMobile ? 5 + Math.random() * 15 : 10 + Math.random() * 25}%`;
+    }
+    
+    // Posición vertical inicial (desde abajo)
+    heart.style.bottom = `${5 + Math.random() * 20}%`;
+    
+    // Variables CSS para la animación ultra lenta
+    heart.style.setProperty('--heart-size', config.size);
+    heart.style.setProperty('--float-duration', `${config.duration}s`);
+    heart.style.setProperty('--float-delay', `${config.delay}s`);
+    heart.style.setProperty('--float-height', `${config.height}px`);
+    heart.style.setProperty('--float-drift', `${config.drift}px`);
+    heart.style.setProperty('--float-rotate', `${config.rotate}deg`);
+    
+    container.appendChild(heart);
+  }
+
+  function startFloatingHearts() {
+    const container = document.getElementById('floatingHearts');
+    HEART_CONFIGS.forEach(config => createFloatingHeart(config, container));
+  }
+
+  function playBloomSequence() {
+    const roseScene = document.getElementById('roseScene');
+    roseScene.classList.remove('is-hidden');
+    roseScene.setAttribute('aria-hidden', 'false');
+
+    requestAnimationFrame(() => roseScene.classList.add('is-blooming'));
+
+    buildRosePetals();
+    startParticleField();
+    startFloatingHearts();
+
+    const bloomFinishDelay = getBloomFinishDelayMs();
+
+    setTimeout(() => roseScene.classList.add('is-bloomed'), bloomFinishDelay);
+    setTimeout(
+      () => roseScene.classList.add('show-message'),
+      bloomFinishDelay + MESSAGE_DELAY_AFTER_BLOOM_MS,
+    );
+  }
+
+  function handleBloomButtonClick() {
+    playBloomAudio();
+    hideLoaderCard();
+    setTimeout(playBloomSequence, 400);
+  }
+
+  // Prevenir zoom en doble tap
+  document.addEventListener('dblclick', function(e) {
+    e.preventDefault();
+  }, { passive: false });
+
+  function initLoveCss() {
+    runLoadingSequence(enableBloomButton);
+    document.getElementById('bloomButton').addEventListener('click', handleBloomButtonClick);
+  }
+
+  document.addEventListener('DOMContentLoaded', initLoveCss);
+</script>
+</body>
+</html>
